@@ -1,0 +1,16 @@
+{
+  "filter_paths": "node_modules,cache,artifacts",
+  "compile_force_framework": "hardhat",
+  "hardhat_artifacts_directory": "artifacts",
+  "detectors_to_exclude": [
+    "naming-convention",
+    "solc-version",
+    "low-level-calls"
+  ],
+  "exclude_informational": false,
+  "exclude_low": false,
+  "exclude_medium": false,
+  "exclude_high": false,
+  "json": "slither-report.json",
+  "overwrite_version": true
+}

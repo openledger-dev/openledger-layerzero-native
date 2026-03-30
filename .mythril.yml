@@ -1,0 +1,27 @@
+# Mythril configuration for MyOFTUpgradeable security analysis
+# https://mythril-classic.readthedocs.io/en/master/
+
+# Maximum transaction depth for symbolic execution
+max_depth: 22
+
+# Execution timeout in seconds
+execution_timeout: 300
+
+# Solver timeout in milliseconds
+solver_timeout: 10000
+
+# Output format: text | markdown | json | jsonv2
+output: markdown
+
+# Modules to run (leave empty to run all)
+# Available: ether-thief, suicide, delegatecall, dependence-on-predictable-vars,
+#            integer-overflow, unchecked-retval, user-supplied-assertion,
+#            arbitrary-jump, arbitrary-storage-write, reentrancy, dos-with-failed-call
+modules:
+  - ether-thief
+  - delegatecall
+  - integer-overflow
+  - unchecked-retval
+  - reentrancy
+  - arbitrary-storage-write
+  - dos-with-failed-call
