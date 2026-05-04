@@ -36,10 +36,20 @@ const polygonContract: OmniPointHardhat = {
 }
 
 
-// Pathways: openledger <-> base, openledger <-> polygon, base <-> polygon (fully connected mesh)
+// Pathways: Fully connected mesh
+// - OpenLedger ↔ Base
+// - OpenLedger ↔ Polygon
+// - Base ↔ Polygon
 
 // Gas limits extrapolated from mainnet profiling (2026-03-26, GasProfiler.s.sol, 20 runs, amountSD=1000).
 // *** Re-profile on mainnet before launch and update these values. ***
+
+// msgType: 2 (SEND_AND_CALL / lzCompose) is intentionally not configured.
+// - lzCompose is not implemented in the current OApp contracts
+//
+// Note:
+// If lzCompose is introduced in the future, enforced options will be
+// explicitly defined and configured.
 
 const ENFORCED_OPTS_TO_OPENLEDGER: OAppEnforcedOption[] = [
     { msgType: 1, optionType: ExecutorOptionType.LZ_RECEIVE, gas: 80000, value: 0 },
