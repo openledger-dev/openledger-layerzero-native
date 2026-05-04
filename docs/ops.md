@@ -48,7 +48,6 @@ REPORT_GAS=true pnpm test:hardhat
 
 # Storage layout — run after any storage variable changes
 npx hardhat compile && npx hardhat check
-
 ```
 
 ### Slither
@@ -87,7 +86,6 @@ myth analyze flattened/OmnichainOpen.flat.sol \
   --parallel-solving \
   --execution-timeout 600 \
   --solver-timeout 20000
-
 ```
 
 ---
@@ -218,6 +216,82 @@ pnpm hardhat lz:oapp:wire --oapp-config layerzero.config.ts
 
 ---
 
+## Transfer Roles to the Multisig Wallet
+
+### Pre-flight — Verify Config
+
+Before running any commands, confirm the following values are set correctly in `layerzero.config.ts` and `hardhat.config.ts`:
+
+| Field | Expected value |
+|---|---|
+| `ownerAddr` | multisig address |
+| `delegateAddr` | multisig address |
+| `safeAddress` | multisig address |
+| `safeUrl` | Safe transaction API URL for the target network |
+
+<details>
+<summary>Reference snippets</summary>
+
+**`layerzero.config.ts`**
+```typescript
+// Owner / delegate — multisig
+const ownerAddr    = '<multisig-address>'
+const delegateAddr = '<multisig-address>'
+```
+
+**`hardhat.config.ts`**
+```typescript
+'<network>': {
+    eid: EndpointId.<NETWORKID>,
+    url: process.env.RPC_URL_<NETWORK>,
+    accounts,
+    safeConfig: {
+        safeUrl:     '<safe-transaction-api-url>',
+        safeAddress: '<multisig-address>'
+    }
+}
+```
+</details>
+
+---
+
+### Step 1 — Change Delegate
+
+Update `delegateAddr` in `layerzero.config.ts`, then wire:
+
+```bash
+npx hardhat lz:oapp:wire --oapp-config layerzero.config.ts
+```
+
+### Step 2 — Transfer Ownership
+
+> **Always change the delegate before the owner.**
+
+Update `ownerAddr` in `layerzero.config.ts`, then transfer:
+
+```bash
+npx hardhat lz:ownable:transfer-ownership --oapp-config layerzero.config.ts
+```
+
+### Step 3 — Safe Wire (if needed)
+
+> Only required when the delegate and owner are both set to the Safe multisig address.
+
+```bash
+npx hardhat lz:oapp:wire --safe --oapp-config layerzero.config.ts
+```
+
+---
+
+## Read Config
+
+```bash
+pnpm hardhat lz:oapp:peers:get
+pnpm hardhat lz:oapp-read:config:get
+```
+
+---
+
 ## Verify
 
 ```bash
@@ -227,7 +301,7 @@ export ETHERSCAN_API_KEY="your_key"
 ls deployments/openledger
 npx @layerzerolabs/verify-contract \
   -n openledger \
-  -u https://scan.openledger.xyz:443/api\
+  -u https://scan.openledger.xyz:443/api \
   -k empty \
   --contracts OpenOFTAdapter
 
@@ -266,7 +340,7 @@ npx @layerzerolabs/verify-contract \
 
 npx @layerzerolabs/verify-contract \
   -n polygon \
-  -u https://api.etherscan.io/v2/api\
+  -u https://api.etherscan.io/v2/api \
   -k $ETHERSCAN_API_KEY \
   --contracts OmnichainOpenV2Mock
 ```
@@ -449,16 +523,19 @@ pnpm oft:smoke-test -- --network base --send-all-to 0xAddress
 
 ## Full Lifecycle Order
 
-```
-1. pnpm compile:hardhat && forge build
-2. pnpm test:hardhat
-3. forge test --fuzz-runs 2000 -vvv
-4. deploy OpenOFTAdapter          → openledger
-5. deploy DeterministicAddr       → base, polygon
-6. lz:oapp:wire
-7. verify all contracts
-8. test sends
-9. re-profile gas on mainnet, update layerzero.config.ts, re-wire
-10. deploy upgrade (when ready)   → base, polygon
-11. verify upgrade contracts
-```
+| # | Step |
+|---|---|
+| 1 | `pnpm compile:hardhat && forge build` |
+| 2 | `pnpm test:hardhat` |
+| 3 | `forge test --fuzz-runs 2000 -vvv` |
+| 4 | `pnpm validate:deployments` |
+| 5 | Deploy `OpenOFTAdapter` → **openledger** |
+| 6 | Deploy `DeterministicAddr` → **base**, **polygon** |
+| 7 | `lz:oapp:wire` |
+| 8 | Read and verify config (`lz:oapp:peers:get`, `lz:oapp-read:config:get`) |
+| 9 | Verify all contracts on block explorers |
+| 10 | Test cross-chain sends |
+| 11 | Re-profile gas on mainnet → update `layerzero.config.ts` → re-wire if needed |
+| 12 | **Transfer roles to the multisig wallet** (delegate → owner → safe wire) |
+| 13 | Deploy upgrade (when ready) → **base**, **polygon** |
+| 14 | Verify upgraded contracts |

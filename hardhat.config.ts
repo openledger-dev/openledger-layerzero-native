@@ -65,16 +65,28 @@ const config: HardhatUserConfig = {
             eid: EndpointId.OPENLEDGER_V2_MAINNET,
             url: process.env.RPC_URL_OPENLEDGER || "https://rpc.openledger.xyz",
             accounts,
+            // safeConfig: {
+            //     safeUrl: "<safe-transaction-url>",
+            //     safeAddress: "<multisig-address>""
+            // }
         },
         'base': {
             eid: EndpointId.BASE_V2_MAINNET,
             url: process.env.RPC_URL_BASE,
             accounts,
+            //safeConfig: {
+            //     safeUrl: "safe-transaction-url",
+            //     safeAddress: "<multisig-address>"
+            // }
         },
         'polygon': {
             eid: EndpointId.POLYGON_V2_MAINNET,
             url: process.env.RPC_URL_POLYGON,
             accounts,
+            // safeConfig: {
+            //     safeUrl: "safe-transaction-url",
+            //     safeAddress: "<multisig-address>"
+            // }
         },
         hardhat: {
             // Need this for testing because TestHelperOz5.sol is exceeding the compiled contract size limit

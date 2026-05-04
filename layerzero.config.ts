@@ -12,6 +12,10 @@ import type { OmniPointHardhat } from '@layerzerolabs/toolbox-hardhat'
  *  as tokens already exist on those networks and they operate as independent meshes.
  */
 
+// ── Owner / delegate (multisig)
+// const ownerAddr    = '<multisig-address>'
+// const delegateAddr = '<multisig-address>'
+
 const OPENLEDGER_CONFIRMATIONS = 20 // 10 + 10
 const BASE_CONFIRMATIONS = 20 // 10 + 10
 const POLYGON_CONFIRMATIONS = 32 //  https://docs.polygon.technology/pos/concepts/finality/finality/
