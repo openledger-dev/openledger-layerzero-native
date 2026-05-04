@@ -42,7 +42,7 @@ const deploy: DeployFunction = async (hre) => {
     const { address } = await deploy(contractName, {
         from: deployer,
         args: [
-            18, // OpenLedger native token OPN uses 18 decimals
+            18, // OpenLedger native token OPEN uses 18 decimals
             endpointAddress, // LayerZero's EndpointV2 address
             deployer, // owner
         ],

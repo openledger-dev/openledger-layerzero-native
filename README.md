@@ -18,12 +18,12 @@
 
 ## Architecture Overview
 
-The OPEN token was originally minted on Ethereum as an ERC-20 and is canonically bridged to OpenLedger, where it functions as the native gas token (OPN). OpenLedger is an OP Stack Layer-2 network.
+The OPEN token was originally minted on Ethereum as an ERC-20 and is canonically bridged to OpenLedger, where it functions as the native gas token (OPEN). OpenLedger is an OP Stack Layer-2 network.
 
 ### Design Principles
 
 - **Preserve existing infrastructure** — the Ethereum ↔ OpenLedger OP Stack bridge and the Ethereum ↔ BNB LayerZero path are unchanged.
-- **Introduce OpenLedger native bridging** — a LayerZero `NativeOFTAdapter` on OpenLedger enables direct OPN bridging to Base, Polygon, and other supported chains.
+- **Introduce OpenLedger native bridging** — a LayerZero `NativeOFTAdapter` on OpenLedger enables direct OPEN bridging to Base, Polygon, and other supported chains.
 - **Strict isolation** — the two bridge systems do not cross-connect. The NativeAdapter will **not** peer with Ethereum or BNB Chain.
 - **Supply safety** — no overlapping mint logic, no double-mint risk.
 
@@ -32,10 +32,10 @@ The OPEN token was originally minted on Ethereum as an ERC-20 and is canonically
 | Network | Representation | Bridge Mechanism |
 |---------|---------------|-----------------|
 | Ethereum Mainnet | ERC-20 OPEN | Source token |
-| OpenLedger L2 | Native OPN (gas token) | OP Stack canonical bridge |
-| BNB Chain | OFT OPN | LayerZero OFTAdapter (Ethereum ↔ BNB only) |
-| Base | OFT OPN | LayerZero NativeAdapter (OpenLedger ↔ Base) |
-| Polygon | OFT OPN | LayerZero NativeAdapter (OpenLedger ↔ Polygon) |
+| OpenLedger L2 | Native OPEN (gas token) | OP Stack canonical bridge |
+| BNB Chain | OFT OPEN | LayerZero OFTAdapter (Ethereum ↔ BNB only) |
+| Base | OFT OPEN | LayerZero NativeAdapter (OpenLedger ↔ Base) |
+| Polygon | OFT OPEN | LayerZero NativeAdapter (OpenLedger ↔ Polygon) |
 
 ---
 
@@ -44,15 +44,15 @@ The OPEN token was originally minted on Ethereum as an ERC-20 and is canonically
 ```
 Ethereum (ERC-20 OPEN)
   │
-  ├── OP Stack Bridge ──► OpenLedger (Native OPN)
+  ├── OP Stack Bridge ──► OpenLedger (Native OPEN)
   │                           │
   │                           │  LayerZero NativeAdapter
   │                           │
-  │                           ├──────────────► Base (OFT OPN)
+  │                           ├──────────────► Base (OFT OPEN)
   │                           │
-  │                           └──────────────► Polygon (OFT OPN)
+  │                           └──────────────► Polygon (OFT OPEN)
   │
-  └── LayerZero OFTAdapter ──► BNB Chain (OFT OPN)
+  └── LayerZero OFTAdapter ──► BNB Chain (OFT OPEN)
 ```
 
 The two bridge paths (Ethereum-originated and OpenLedger-originated) operate independently and do not interconnect.
